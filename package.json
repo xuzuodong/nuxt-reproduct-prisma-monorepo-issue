@@ -1,0 +1,14 @@
+{
+  "name": "nuxt-reproduct-prisma-monorepo-issue",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "pnpm --filter example-nuxt-app dev",
+    "db:generate": "pnpm --filter prisma-example db:generate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.12.3"
+}

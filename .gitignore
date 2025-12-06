@@ -1,0 +1,19 @@
+# Root .gitignore
+node_modules
+.DS_Store
+.env
+*.log
+
+# App specific
+apps/*/dist
+apps/*/.nuxt
+apps/*/.output
+apps/*/.data
+apps/*/.nitro
+apps/*/.cache
+
+# Packages specific
+packages/*/dist
+packages/*/node_modules
+packages/*/.turbo
+
