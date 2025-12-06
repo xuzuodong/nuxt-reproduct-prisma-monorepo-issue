@@ -18,6 +18,14 @@ import { PrismaClient } from '../../../../../../../../../packages/prisma-example
 
 The path resolves directly to the internal generated Prisma client directory instead of using the workspace package name, causing module resolution issues.
 
+## 🔴 Error
+
+When visiting http://localhost:3000 after running `pnpm dev`, the following error occurs:
+
+```
+Error: Cannot find module '/packages/prisma-example/src/generated/client' imported from /Users/xuzuodong/javascript-projects/personal/nuxt-reproduct-prisma-monorepo-issue/apps/example-nuxt-app/.nuxt/dev/index.mjs
+```
+
 ## Project Structure
 
 ```
@@ -48,7 +56,9 @@ pnpm db:generate
 pnpm dev
 ```
 
-5. Check the generated file `apps/example-nuxt-app/.nuxt/dev/index.mjs` around line 8
+5. Visit http://localhost:3000 in your browser
+6. Check the error in the console
+7. Inspect the generated file `apps/example-nuxt-app/.nuxt/dev/index.mjs` around line 8
 
 **Expected behavior:** The import should use the workspace package name `prisma-example`
 
@@ -116,7 +126,7 @@ import { PrismaClient } from '../../../../../../../../../packages/prisma-example
 This bypasses the workspace package exports and directly references internal implementation details, which:
 1. Breaks the package encapsulation
 2. Creates fragile deep relative paths
-3. May cause module resolution failures in different environments
+3. Causes module resolution failures ("Cannot find module")
 
 ## Expected Behavior
 
